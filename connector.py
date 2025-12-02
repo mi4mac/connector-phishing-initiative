@@ -8,6 +8,8 @@ class PhishingInitiative(Connector):
     def execute(self, config, operation, params, **kwargs):
         try:
             action = operations.get(operation)
+            if not action:
+                raise ConnectorError('Unsupported operation: {}'.format(operation))
             return action(config, params)
         except Exception as err:
             logger.exception(str(err))
