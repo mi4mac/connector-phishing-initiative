@@ -1,0 +1,72 @@
+{
+  "name": "phishing-initiative",
+  "label": "Phishing Initiative",
+  "version": "2.0.0",
+  "description": "Phishing Initiative connector allows you to get URL reputation",
+  "publisher": "CyberSponse",
+  "help_online": "https://help.cybersponse.com/support/solutions/articles/17000083406-phishing-initiative-v2-0-0",
+  "cs_approved": true,
+  "cs_compatible": true,
+  "category": "Threat Intelligence",
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "configuration": {
+    "fields": [
+      {
+        "title": "Server URL",
+        "description": "Server address of Phishing Initiative site to which you will connect and perform automated operations.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "host"
+      },
+      {
+        "title": "API Key",
+        "description": "API key to access Phishing Initiative account to which you will connect and perform automated operations. ",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "password",
+        "name": "api_key"
+      },
+      {
+        "title": "Verify SSL",
+        "description": "Specifies whether the SSL certificate for the server is to be verified or not. By default, this option is set as True",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "type": "checkbox",
+        "name": "verify"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation": "url_reputation",
+      "title": "Get URL Reputation",
+      "category": "investigation",
+      "annotation": "url_reputation",
+      "description": "Retrieves the reputation information of the URL you have specified URL from Phishing Initiative.",
+      "enabled": true,
+      "output_schema": [
+        {
+          "url": "",
+          "tag_label": "",
+          "tag": ""
+        }
+      ],
+      "parameters": [
+        {
+          "title": "URL",
+          "description": "URL for which you want to retrieve reputation information.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "url"
+        }
+      ]
+    }
+  ]
+}

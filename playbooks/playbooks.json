@@ -1,0 +1,92 @@
+{
+  "type": "workflow_collections",
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "Sample - Phishing Initiative - 2.0.0",
+      "description": "Sample playbooks for \"Phishing Initiative\" connector. If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection, since the sample playbook collection gets deleted during connector upgrade and delete.",
+      "visible": true,
+      "image": "/api/3/images/5c206df00d9fd705b624ca12",
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get URL Reputation",
+          "description": "Get reputation information of input URL",
+          "collection": "/api/3/workflow_collections/9bbe3009-dd6e-4473-bcc4-4a4b617e4488",
+          "tag": "#Phishing Initiative",
+          "isActive": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/8dec9d36-b678-4fca-ab37-bc1e3cf29572",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get URL Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Phishing Initiative",
+                "config": "ad965779-7859-413b-9c4a-92cf4e80548c",
+                "params": {
+                  "url": "https://rghost.net"
+                },
+                "version": "2.0.0",
+                "connector": "phishing-initiative",
+                "operation": "url_reputation",
+                "operationTitle": "Get URL Reputation",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "uuid": "2fd2a136-391d-4a1a-b751-4b2304d45605"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Alerts",
+              "description": null,
+              "arguments": {
+                "route": "f1e61adc-abf8-49bb-aae6-db6df40910bb",
+                "title": "Phishing Initiative: Get URL Reputation",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.request.data.records}}"
+                  }
+                },
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "uuid": "8dec9d36-b678-4fca-ab37-bc1e3cf29572"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "uuid": "929e05ac-41ab-4a89-84a5-155afb8fdfcc",
+              "name": "Alerts -> Get URL Reputation",
+              "label": null,
+              "isExecuted": false,
+              "targetStep": "/api/3/workflow_steps/2fd2a136-391d-4a1a-b751-4b2304d45605",
+              "sourceStep": "/api/3/workflow_steps/8dec9d36-b678-4fca-ab37-bc1e3cf29572"
+            }
+          ],
+          "versions": [],
+          "uuid": "84fde3fd-4692-4851-9f3f-fe9778125486"
+        }
+      ],
+      "uuid": "9bbe3009-dd6e-4473-bcc4-4a4b617e4488"
+    }
+  ]
+}
